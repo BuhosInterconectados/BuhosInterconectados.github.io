@@ -10,26 +10,101 @@
 <a href="#saltar">Saltar al contenido principal</a><br> 
     <img src="logo.png" alt="logo que muestra un buho de frente con sus alas abiertas" title="logo que muestra un buho de frente con sus alas abiertas" width="350" height="350">
 <header>
-        <nav id="irarriba">
-<ul>    
-<li><a href="index.html">Inicio</a></li>
-<li><a href="Juegos accesibles.html">Juegos accesibles</a></li>
-<li><a href="Noticias relevantes.html">Noticias relevantes</a></li>
-<li><a href="Sitios accesibles.html">Sitios accesibles</a></li>
-<li><a href="Tutoriales y Podcasts.html">Tutoriales y Podcasts </a> </li>
-<li><a href="contacto.html">Contacto </a></li>
-</ul>
-</nav>
-</header>    
+        <nav id="irarriba" aria-label="Navegación principal">
+            <!-- Buscador accesible -->
+            <form class="search-form" role="search" aria-label="Buscar en el sitio" onsubmit="return false;">
+                <label for="search" class="search-label">Buscar en el sitio</label>
+                <input id="search" name="search" type="search" placeholder="Buscar..." aria-describedby="search-help">
+                <button id="btn-buscar" type="button">Buscar</button>
+                <span id="search-help" class="visually-hidden">Presiona Enter o el botón Buscar para iniciar la búsqueda</span>
+            </form>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="Juegos accesibles.html">Juegos accesibles</a></li>
+                <li><a href="Noticias relevantes.html">Noticias relevantes</a></li>
+                <li><a href="Sitios accesibles.html">Sitios accesibles</a></li>
+                <li><a href="Tutoriales y Podcasts.html">Tutoriales y Podcasts </a> </li>
+                <li><a href="contacto.html">Contacto </a></li>
+            </ul>
+        </nav>
+    </header>
 <h1 id="saltar">Buhos interconectados</h1>
 <main>
+    <!-- Sección de podcasts (audios) -->
+    <section id="podcasts" aria-labelledby="podcasts-title">
+        <h2 id="podcasts-title">Podcasts</h2>
+        <div class="podcast-list">
+            <div class="podcast-item">
+                <label id="pod1-label" for="pod1">Podcast: El vuelo nocturno</label>
+                <audio id="pod1" controls preload="none" aria-labelledby="pod1-label">
+                    <source src="audio1.mp3" type="audio/mpeg">
+                    Tu navegador no soporta el elemento de audio.
+                </audio>
+            </div>
+            <div class="podcast-item">
+                <label id="pod2-label" for="pod2">Podcast: Conversaciones entre árboles</label>
+                <audio id="pod2" controls preload="none" aria-labelledby="pod2-label">
+                    <source src="audio2.mp3" type="audio/mpeg">
+                    Tu navegador no soporta el elemento de audio.
+                </audio>
+            </div>
+        </div>
+    </section>
 
-
-    
+    <!-- Sección de artículos / blog -->
+    <section id="noticias" aria-labelledby="noticias-title">
+        <h2 id="noticias-title">Noticias</h2>
+        <article>
+            <h3>Descubren nuevas rutas migratorias de búhos</h3>
+            <p>Investigadores han trazado rutas inesperadas que conectan bosques urbanos con reservas naturales, abriendo nuevas posibilidades para la conservación.</p>
+            <a href="#" aria-label="Leer más sobre Descubren nuevas rutas migratorias de búhos">Leer mas sobre el título del artículo</a>
+        </article>
+        <article>
+            <h3>Proyecto comunitario de observación nocturna</h3>
+            <p>Vecinos y voluntarios se organizaron para monitorear la fauna nocturna y generar datos abiertos para científicos y educadores.</p>
+            <a href="#" aria-label="Leer más sobre Proyecto comunitario de observación nocturna">Leer mas sobre the título del artículo</a>
+        </article>
+    </section>
 </main>
 <footer>
 <p>&copy; 2024 buhosinterconectados</p><br>
 <a href="#irarriba">ir arriba</a>
 </footer>
+<script>
+// Accesible: captura búsqueda por botón o Enter y comunica el término
+(function(){
+    var btn = document.getElementById('btn-buscar');
+    var input = document.getElementById('search');
+    var live = document.createElement('div');
+    live.setAttribute('aria-live','polite');
+    live.className = 'visually-hidden';
+    document.body.appendChild(live);
+
+    function performSearch(){
+        var q = input.value.trim();
+        if(!q){
+            // informar al usuario que debe ingresar texto
+            live.textContent = 'Por favor ingresa un término de búsqueda.';
+            alert('Por favor ingresa un término de búsqueda.');
+            return;
+        }
+        // Simulación de búsqueda: para integrarlo después con un motor real
+        var message = 'Buscando: "' + q + '"';
+        live.textContent = message;
+        console.log(message);
+        alert(message);
+    }
+
+    btn.addEventListener('click', performSearch);
+
+    // Permitir enviar con Enter desde el campo de búsqueda
+    input.addEventListener('keydown', function(e){
+        if(e.key === 'Enter'){
+            e.preventDefault();
+            performSearch();
+        }
+    });
+})();
+</script>
 </body>
 </html>
