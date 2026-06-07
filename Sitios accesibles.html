@@ -10,6 +10,13 @@
 <a href="#saltar">Saltar al contenido principal</a>
     <header>
         <nav id="irarriba">
+            <!-- Buscador accesible -->
+            <form class="search-form" role="search" aria-label="Buscar en el sitio" onsubmit="return false;">
+                <label for="search" class="search-label">Buscar en el sitio</label>
+                <input id="search" name="search" type="search" placeholder="Buscar..." aria-describedby="search-help">
+                <button id="btn-buscar" type="button">Buscar</button>
+                <span id="search-help" class="visually-hidden">Presiona Enter o el botón Buscar para iniciar la búsqueda</span>
+            </form>
 <ul>    
 <li><a href="index.html">Inicio</a></li>
 <li><a href="Juegos accesibles.html">Juegos accesibles</a></li>
